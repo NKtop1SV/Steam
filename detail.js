@@ -1,112 +1,200 @@
-
-// Hàm mở và hiển thị thông tin chi tiết của game theo gameId
+// Hàm mở và hiển thị thông tin chi tiết game
 async function openGame(gameId) {
 
-    // Gửi yêu cầu đến API FreeToGame để lấy thông tin game
-    const results = await fetch(`https://www.freetogame.com/api/game?id=${gameId}`)
+    try {
 
-    // Chuyển dữ liệu nhận được từ API sang định dạng JSON
-    const game = await results.json()
+        // Gọi API lấy thông tin game
+        const response = await fetch(
+            `https://www.freetogame.com/api/game?id=${gameId}`
+        );
 
-    // Lấy phần tử HTML có id là "game-details"
-    const detailContainer = document.getElementById("game-details")
+        // Kiểm tra API
+        if (!response.ok) {
+            throw new Error("Cannot get game information");
+        }
 
-    // Chèn thông tin game vào bên trong phần tử HTML
-    // Các giá trị ${...} được lấy từ dữ liệu API
-    detailContainer.innerHTML = `
-        <section class="hero" id = "game-details">
+        // Chuyển dữ liệu sang JSON
+        const game = await response.json();
 
-            <!-- Ảnh bìa game -->
-            <div class="cover">
+        // Lấy khu vực hiển thị thông tin
+        const detailContainer = document.getElementById("game-details");
 
-                <div class="cover-title">
-                   <!-- Hiển thị ảnh thumbnail của game -->
-                   <img src="${game.thumbnail}">
+        // Hiển thị thông tin game
+        detailContainer.innerHTML = `
+
+            <!-- HERO -->
+            <section class="hero">
+
+                <div class="cover">
+
+                    <div class="cover-title">
+                        <img src="${game.thumbnail}">
+                    </div>
+
+                    <div class="cover-icon"></div>
+
                 </div>
 
-                <div class="cover-icon">
-                   <!-- Khu vực dùng để hiển thị biểu tượng game -->
+                <div class="game-info">
+
+                    <div class="tag">
+                        ${game.genre || "Game"}
+                    </div>
+
+                    <h1>${game.title}</h1>
+
+                    <p class="description">
+                        ${game.short_description || "No description available."}
+                    </p>
+
+                    <div class="stats">
+
+                        <div class="stat">
+                            <strong>${game.platform || "N/A"}</strong>
+                            <span>Platform</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>${game.genre || "N/A"}</strong>
+                            <span>Genre</span>
+                        </div>
+
+                        <div class="stat">
+                            <strong>${game.status || "N/A"}</strong>
+                            <span>Status</span>
+                        </div>
+
+                    </div>
+
+                    <button class="play-btn"
+                            onclick="playGame()">
+                        ▶ Play
+                    </button>
+
                 </div>
 
-            </div>
+            </section>
 
 
-            <!-- Thông tin game -->
-            <div class="game-info">
+            <!-- ABOUT GAME -->
+            <section class="content-card">
 
-                <!-- Hiển thị thể loại game -->
-                <div class="tag">
-                    ADVENTURE • FIGHTING
-                </div>
+                <h2>🎮 About ${game.title}</h2>
 
-                <!-- Hiển thị tên game lấy từ API -->
-                <h1>
-                    ${game.title}
-                </h1>
-
-                <!-- Hiển thị mô tả ngắn của game -->
-                <p class="description">
-                    ${game.short_description}
+                <p>
+                    ${game.description || game.short_description}
                 </p>
 
+            </section>
 
-                <!-- Thông tin -->
-                <div class="stats">
 
-                    <!-- Hiển thị phần trăm đánh giá -->
-                    <div class="stat">
-                        <strong>⭐ 93%</strong>
-                        <span>Rating</span>
-                    </div>
+            <!-- GAME INFORMATION -->
+            <section class="content-card">
 
-                    <!-- Hiển thị số lượng người chơi -->
-                    <div class="stat">
-                        <strong> 700K</strong>
-                        <span>Players</span>
-                    </div>
+                <h2>📌 Game Information</h2>
 
-                    <!-- Hiển thị giới hạn cấp độ -->
-                    <div class="stat">
-                        <strong> 2800</strong>
-                        <span>Level Cap</span>
-                    </div>
+                <p><strong>Title:</strong> ${game.title}</p>
+
+                <p><strong>Genre:</strong> ${game.genre || "N/A"}</p>
+
+                <p><strong>Platform:</strong> ${game.platform || "N/A"}</p>
+
+                <p><strong>Publisher:</strong> ${game.publisher || "N/A"}</p>
+
+                <p><strong>Developer:</strong> ${game.developer || "N/A"}</p>
+                <p><strong>Release Date:</strong> ${game.release_date || "N/A"}</p>
+
+            </section>
+
+
+            <!-- SYSTEM REQUIREMENTS -->
+            <section class="content-card">
+
+                <h2>💻 System Requirements</h2>
+
+                ${
+                    game.minimum_system_requirements
+                    ? `
+                        <p><strong>OS:</strong>
+                            ${game.minimum_system_requirements.os || "N/A"}
+                        </p>
+
+                        <p><strong>Processor:</strong>
+                            ${game.minimum_system_requirements.processor || "N/A"}
+                        </p>
+
+                        <p><strong>Memory:</strong>
+                            ${game.minimum_system_requirements.memory || "N/A"}
+                        </p>
+
+                        <p><strong>Graphics:</strong>
+                            ${game.minimum_system_requirements.graphics || "N/A"}
+                        </p>
+
+                        <p><strong>Storage:</strong>
+                            ${game.minimum_system_requirements.storage || "N/A"}
+                        </p>
+                    `
+                    : "<p>System requirements are not available.</p>"
+                }
+
+            </section>
+
+
+            <!-- SCREENSHOTS -->
+            <section class="content-card">
+
+                <h2>🖼️ Screenshots</h2>
+
+                <div class="screenshots">
+
+                    ${
+                        game.screenshots && game.screenshots.length > 0
+                        ? game.screenshots.map(image => `
+                            <img src="${image.image}"
+                                 alt="${game.title}">
+                        `).join("")
+                        : "<p>No screenshots available.</p>"
+                    }
 
                 </div>
 
+            </section>
 
-                <!-- Nút Play -->
-                <button class="play-btn"
-                        onclick="playGame()">
+        `;
 
-                    ▶ Play
+    } catch (error) {
 
-                </button>
+        console.error(error);
 
-            </div>
+        document.getElementById("game-details").innerHTML =
+            "<p>Cannot load game information.</p>";
 
-        </section>
-    `
+    }
+
 }
 
-// Chạy hàm này khi trang web tải xong
+
+// Khi trang web tải xong
 window.onload = () => {
 
-    // Lấy các tham số trên URL
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(
+        window.location.search
+    );
 
-    // Lấy giá trị gameId từ URL
     const gameId = params.get("gameId");
 
-    // Gọi hàm openGame để hiển thị game tương ứng
-    openGame(gameId);
-}
+    if (gameId) {
+        openGame(gameId);
+    }
 
-// Hàm quay về trang chủ
+};
+
+
+// Quay về trang chủ
 function goHome() {
 
-    // Chuyển hướng trình duyệt về trang home.html
-    window.location.href =
-        "home.html";
+    window.location.href = "home.html";
 
 }
 
@@ -114,9 +202,6 @@ function goHome() {
 // Nút Play
 function playGame() {
 
-    // Hiển thị thông báo khi người dùng nhấn nút Play
-    alert(
-        "roblox.com"
-    );
+    alert("steam.com");
 
 }
