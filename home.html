@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="vi"> <!-- Khai báo ngôn ngữ trang web là tiếng Việt -->
+
+<head>
+<meta charset="UTF-8"> <!-- Hỗ trợ hiển thị tiếng Việt -->
+<title>Roblox Home</title> <!-- Đặt tiêu đề trang web là Roblox Home -->
+<link rel="stylesheet" href="home.css"> <!-- Kết nối file CSS để thiết kế giao diện -->
+</head>
+
+<body>
+
+<!-- HEADER: Phần đầu trang web -->
+
+<header>
+
+<!-- Khu vực hiển thị logo -->
+<div class="logo">
+ROBLOX <!-- Tên logo của trang web -->
+</div>
+
+
+<!-- Khu vực tìm kiếm game -->
+<div class="search">
+
+    <!-- Ô nhập tên game, mỗi khi nhập sẽ gọi hàm searchGame() -->
+    <input type="text"
+           id="searchInput"
+           placeholder="Search games..."
+           oninput="searchGame()">
+
+</div>
+
+
+<!-- Khu vực hiển thị thông tin người dùng -->
+<div class="user">
+👤 <span id="username"></span> <!-- Hiển thị tên tài khoản đã đăng nhập -->
+</div>
+
+</header>
+
+
+<!-- SIDEBAR: Thanh menu bên cạnh -->
+
+<div class="sidebar">
+
+<a> Home</a> <!-- Mục trang chủ -->
+<a> Chart</a> <!-- Mục bảng xếp hạng -->
+<a> Avatar</a> <!-- Mục hình đại diện -->
+<a> Settings</a> <!-- Mục cài đặt -->
+<a onclick="logout()"> Logout</a> <!-- Khi nhấn sẽ gọi hàm đăng xuất -->
+
+</div>
+
+
+<!-- GAME CARD: Thẻ giới thiệu game nổi bật -->
+
+<div class="game-card">
+
+    <!-- Hiển thị ảnh đại diện Blox Fruits -->
+    <img src="images/blox-fruits.jpg"
+         alt="Blox Fruits">
+
+    <!-- Hiển thị tên game -->
+    <h3>Blox Fruits</h3>
+
+    <!-- Hiển thị tỷ lệ đánh giá của game -->
+    <p>👍 93%</p>
+
+    <!-- Nút chuyển đến trang chi tiết game -->
+    <button class="detail-btn">
+
+        View detail <!-- Nội dung hiển thị trên nút -->
+
+    </button>
+
+</div>
+
+
+<!-- Tiêu đề khu vực khám phá game -->
+<h1>Discover</h1>
+
+
+<!-- Khu vực chứa danh sách game, có id games để JavaScript truy cập -->
+<div class="games" id="games">
+
+    <!-- Thẻ giới thiệu game Blox Fruits -->
+    <div class="game">
+
+        <!-- Hiển thị hình ảnh Blox Fruits -->
+        <img src="./image/Blox_fruit.jpg">
+
+        <!-- Hiển thị tên game -->
+        <h3>Blox Fruits</h3>
+
+        <!-- Hiển thị tỷ lệ đánh giá game -->
+        <p>👍 93% </p>
+
+        <!-- Nút xem chi tiết, có ID để JavaScript xử lý sự kiện -->
+        <button id="bloxfruit">View detail</button>
+
+    </div>
+
+
+    <!-- Thẻ giới thiệu game Forsaken -->
+    <div class="game">
+
+        <!-- Hiển thị hình ảnh Forsaken -->
+        <img src="./image/Forsaken.jpg">
+
+        <!-- Hiển thị tên game -->
+        <h3>Forsaken</h3>
+
+        <!-- Hiển thị tỷ lệ đánh giá game -->
+        <p>👍 86% </p>
+
+        <!-- Nút xem chi tiết Forsaken -->
+        <button id="forsaken">View detail</button>
+
+    </div>
+
+
+    <!-- Thẻ giới thiệu game Tower Defense Simulator -->
+    <div class="game">
+
+        <!-- Hiển thị hình ảnh Tower Defense Simulator -->
+        <img src="./image/Tower_Defense_Simulator.jpg">
+
+        <!-- Hiển thị tên game -->
+        <h3>Tower Defense Simulator</h3>
+
+        <!-- Hiển thị tỷ lệ đánh giá game -->
+        <p>👍 94%</p>
+
+        <!-- Nút xem chi tiết game -->
+        <button>View detail</button>
+
+    </div>
+
+
+    <!-- Thẻ giới thiệu game Rivals -->
+    <div class="game">
+
+        <!-- Hiển thị hình ảnh Rivals -->
+        <img src="./image/Rivals.jpg">
+
+        <!-- Hiển thị tên game -->
+        <h3>Rivals</h3>
+
+        <!-- Hiển thị tỷ lệ đánh giá game -->
+        <p>👍 96%</p>
+
+        <!-- Nút xem chi tiết game -->
+        <button>View detail</button>
+
+    </div>
+
+</div>
+
+
+<!-- Kết thúc phần nội dung chính -->
+
+
+<!-- Kết nối file JavaScript để xử lý chức năng trang chủ -->
+<script src="./home.js"></script>
+
+
+</body>
+</html>
+
+

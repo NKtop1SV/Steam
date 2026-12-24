@@ -1,0 +1,396 @@
+
+/* XÓA KHOẢNG CÁCH MẶC ĐỊNH CỦA TẤT CẢ PHẦN TỬ */
+* {
+    margin: 0; /* Xóa khoảng cách bên ngoài */
+    padding: 0; /* Xóa khoảng cách bên trong */
+    box-sizing: border-box; /* Tính padding và border vào kích thước phần tử */
+
+    font-family: Arial, sans-serif; /* Thiết lập phông chữ Arial cho toàn trang */
+}
+
+
+/* ================= TOÀN BỘ TRANG ================= */
+/* Thiết kế giao diện chung của trang web */
+
+body {
+    min-height: 100vh; /* Chiều cao tối thiểu bằng chiều cao màn hình */
+
+    /* Thiết lập nền gồm hiệu ứng ánh sáng và màu chuyển sắc */
+    background:
+        radial-gradient(
+            circle at top right, /* Tạo vùng sáng hình tròn ở góc trên bên phải */
+            #263b70, /* Màu xanh đậm tại tâm vùng sáng */
+            transparent 35% /* Làm trong suốt dần ở phạm vi 35% */
+        ),
+        linear-gradient(
+            135deg, /* Hướng chuyển màu chéo 135 độ */
+            #10131f, /* Màu nền đầu tiên */
+            #171b2d, /* Màu nền ở giữa */
+            #0d0f18 /* Màu nền cuối cùng */
+        );
+
+    color: white; /* Đặt màu chữ mặc định là trắng */
+}
+
+
+/* ================= HEADER ================= */
+/* Thiết kế thanh đầu trang */
+
+.topbar {
+    height: 68px; /* Đặt chiều cao thanh header là 68px */
+
+    padding: 0 35px; /* Tạo khoảng cách trái và phải 35px */
+
+    display: flex; /* Sử dụng Flexbox để bố trí các phần tử */
+
+    align-items: center; /* Căn giữa các phần tử theo chiều dọc */
+
+    justify-content: space-between; /* Đẩy các phần tử ra hai phía và tạo khoảng cách đều */
+
+    background: rgba(10, 12, 20, 0.95); /* Đặt nền tối với độ trong suốt 95% */
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.1); /* Tạo đường viền mỏng phía dưới header */
+}
+
+
+/* ================= LOGO ================= */
+/* Thiết kế logo trang web */
+
+.logo {
+    font-size: 30px; /* Đặt kích thước chữ logo là 30px */
+
+    font-weight: 900; /* Đặt độ đậm của chữ ở mức rất đậm */
+
+    letter-spacing: 2px; /* Tạo khoảng cách giữa các chữ cái */
+}
+
+
+/* ================= NÚT HOME ================= */
+/* Thiết kế nút quay về trang chủ */
+
+.home-btn {
+    border: none; /* Xóa đường viền mặc định */
+
+    border-radius: 10px; /* Bo tròn các góc nút */
+
+    padding: 11px 20px; /* Tạo khoảng cách bên trong nút */
+
+    background: white; /* Đặt màu nền trắng */
+
+    color: #151824; /* Đặt màu chữ tối */
+
+    font-weight: bold; /* In đậm chữ */
+
+    cursor: pointer; /* Hiển thị con trỏ hình bàn tay khi di chuột */
+}
+
+
+/* Hiệu ứng khi di chuột vào nút Home */
+.home-btn:hover {
+    background: #ddd; /* Đổi nền thành màu xám nhạt */
+}
+
+
+/* ================= MAIN ================= */
+/* Thiết kế khu vực nội dung chính */
+
+main {
+    width: 92%; /* Chiều rộng nội dung bằng 92% màn hình */
+
+    max-width: 1150px; /* Giới hạn chiều rộng tối đa là 1150px */
+
+    margin: auto; /* Căn giữa nội dung theo chiều ngang */
+
+    padding: 45px 0 70px; /* Tạo khoảng cách trên 45px, dưới 70px */
+}
+
+
+/* ================= KHU VỰC HERO ================= */
+/* Chia khu vực giới thiệu game thành hai cột */
+
+.hero {
+    display: grid; /* Sử dụng CSS Grid để chia bố cục */
+
+    grid-template-columns:
+        1.15fr 1fr; /* Cột bên trái rộng hơn cột bên phải một chút */
+
+    gap: 35px; /* Tạo khoảng cách giữa hai cột */
+
+    align-items: center; /* Căn giữa nội dung theo chiều dọc */
+}
+
+
+/* ================= ẢNH BÌA ================= */
+/* Thiết kế khung ảnh bìa game */
+
+.cover {
+    height: 390px; /* Đặt chiều cao khung ảnh là 390px */
+
+    border-radius: 24px; /* Bo tròn bốn góc khung */
+
+    display: flex; /* Sử dụng Flexbox */
+
+    flex-direction: column; /* Sắp xếp nội dung theo chiều dọc */
+
+    justify-content: center; /* Căn giữa nội dung theo chiều dọc */
+
+    align-items: center; /* Căn giữa nội dung theo chiều ngang */
+
+    /* Tạo nền chuyển màu cho ảnh bìa */
+    background:
+        linear-gradient(
+            145deg, /* Hướng chuyển màu chéo 145 độ */
+            #ff9d00, /* Màu cam */
+            #e43d00, /* Màu đỏ cam */
+            #6d1600 /* Màu đỏ nâu đậm */
+        );
+
+    /* Tạo bóng đổ phía dưới khung ảnh */
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,0.4);
+}
+
+
+/* ================= CHỮ TRÊN ẢNH ================= */
+/* Thiết kế tiêu đề nằm trên ảnh bìa */
+
+.cover-title {
+    text-align: center; /* Căn chữ vào giữa */
+
+    font-size: 80px; /* Đặt kích thước chữ là 80px */
+
+    line-height: 0.85; /* Điều chỉnh khoảng cách giữa các dòng chữ */
+
+    font-weight: 1000; /* Làm chữ cực kỳ đậm */
+
+    letter-spacing: -4px; /* Thu hẹp khoảng cách giữa các chữ cái */
+
+    /* Tạo bóng đổ cho chữ */
+    text-shadow:
+        5px 7px 0
+        rgba(0,0,0,0.35);
+}
+
+
+/* ================= ICON ================= */
+/* Thiết kế biểu tượng trên ảnh bìa */
+
+.cover-icon {
+    margin-top: 30px; /* Tạo khoảng cách phía trên biểu tượng */
+
+    font-size: 42px; /* Đặt kích thước biểu tượng là 42px */
+}
+
+
+/* ================= THÔNG TIN GAME ================= */
+/* Thiết kế khu vực chứa thông tin game */
+
+.game-info {
+    padding: 10px 0; /* Tạo khoảng cách trên và dưới 10px */
+}
+
+
+/* ================= TAG ================= */
+/* Thiết kế nhãn phân loại game */
+
+.tag {
+    display: inline-block; /* Hiển thị dạng khối nằm cùng dòng */
+
+    padding: 7px 12px; /* Tạo khoảng cách bên trong nhãn */
+
+    border-radius: 999px; /* Bo tròn hoàn toàn thành hình viên thuốc */
+
+    background: #123d58; /* Đặt nền xanh đậm */
+
+    color: #6bd7ff; /* Đặt màu chữ xanh sáng */
+
+    font-size: 12px; /* Đặt kích thước chữ 12px */
+
+    font-weight: bold; /* In đậm chữ */
+}
+
+
+/* ================= TÊN GAME ================= */
+/* Thiết kế tiêu đề tên game */
+
+.game-info h1 {
+    font-size: 65px; /* Đặt kích thước tên game là 65px */
+
+    margin: 15px 0; /* Tạo khoảng cách trên và dưới 15px */
+}
+
+
+/* ================= MÔ TẢ ================= */
+/* Thiết kế phần mô tả game */
+
+.description {
+    color: #c5c9d7; /* Đặt màu chữ xám sáng */
+
+    font-size: 18px; /* Đặt kích thước chữ 18px */
+
+    line-height: 1.6; /* Tăng khoảng cách giữa các dòng để dễ đọc */
+}
+
+
+/* ================= STATS ================= */
+/* Thiết kế khu vực hiển thị các thông số game */
+
+.stats {
+    display: flex; /* Sắp xếp các thông số theo hàng ngang */
+
+    gap: 12px; /* Tạo khoảng cách giữa các thông số */
+
+    margin: 28px 0; /* Tạo khoảng cách trên và dưới 28px */
+}
+
+
+/* Thiết kế từng ô thông số */
+.stat {
+    min-width: 120px; /* Đặt chiều rộng tối thiểu là 120px */
+
+    padding: 14px; /* Tạo khoảng cách bên trong ô */
+
+    border-radius: 12px; /* Bo tròn các góc */
+
+    background:
+        rgba(255,255,255,0.08); /* Tạo nền trắng trong suốt */
+}
+
+
+/* Thiết lập thẻ strong và span trong ô thông số */
+.stat strong,
+.stat span {
+    display: block; /* Hiển thị mỗi phần tử trên một dòng riêng */
+}
+
+
+/* Thiết kế giá trị thông số */
+.stat strong {
+    font-size: 17px; /* Đặt kích thước chữ 17px */
+}
+
+
+/* Thiết kế tên mô tả thông số */
+.stat span {
+    margin-top: 5px; /* Tạo khoảng cách phía trên 5px */
+
+    color: #9ea5b8; /* Đặt màu chữ xám */
+
+    font-size: 12px; /* Đặt kích thước chữ 12px */
+}
+
+
+/* ================= PLAY ================= */
+/* Thiết kế nút chơi game */
+
+.play-btn {
+    padding: 15px 45px; /* Tạo khoảng cách bên trong nút */
+
+    border: none; /* Xóa đường viền */
+
+    border-radius: 12px; /* Bo tròn các góc nút */
+
+    background: #00a8ff; /* Đặt nền màu xanh dương */
+
+    color: white; /* Đặt màu chữ trắng */
+
+    font-size: 19px; /* Đặt kích thước chữ 19px */
+
+    font-weight: bold; /* In đậm chữ */
+
+    cursor: pointer; /* Hiển thị con trỏ hình bàn tay */
+}
+
+
+/* Hiệu ứng khi di chuột vào nút Play */
+.play-btn:hover {
+    background: #008ed8; /* Đổi nền sang màu xanh đậm */
+
+    transform: translateY(-2px); /* Di chuyển nút lên trên 2px */
+}
+
+
+/* ================= CARD ================= */
+/* Thiết kế các khung nội dung bổ sung */
+
+.content-card {
+    margin-top: 30px; /* Tạo khoảng cách phía trên 30px */
+
+    padding: 28px; /* Tạo khoảng cách bên trong khung */
+
+    border-radius: 18px; /* Bo tròn các góc */
+
+    background:
+        rgba(255,255,255,0.07); /* Đặt nền trắng trong suốt */
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08); /* Tạo đường viền trắng mờ */
+}
+
+
+/* Thiết kế tiêu đề trong khung nội dung */
+.content-card h2 {
+    margin-bottom: 15px; /* Tạo khoảng cách phía dưới tiêu đề */
+}
+
+
+/* Thiết kế đoạn văn trong khung nội dung */
+.content-card p {
+    color: #c5c9d7; /* Đặt màu chữ xám sáng */
+
+    line-height: 1.75; /* Tăng khoảng cách giữa các dòng */
+}
+
+
+/* ================= LEVEL ================= */
+/* Thiết kế thông tin cấp độ */
+
+.level {
+    font-size: 35px; /* Đặt kích thước chữ 35px */
+
+    font-weight: bold; /* In đậm chữ */
+}
+
+
+/* ================= FRUITS ================= */
+/* Thiết kế phần thông tin trái ác quỷ */
+
+.fruits {
+    font-size: 16px; /* Đặt kích thước chữ 16px */
+}
+
+
+/* ================= MOBILE ================= */
+/* Điều chỉnh giao diện khi màn hình có chiều rộng tối đa 800px */
+
+@media (max-width: 800px) {
+
+    /* Chuyển bố cục hero thành một cột trên màn hình nhỏ */
+    .hero {
+        grid-template-columns: 1fr; /* Chỉ sử dụng một cột */
+    }
+
+    /* Giảm chiều cao ảnh bìa */
+    .cover {
+        height: 300px; /* Chiều cao còn 300px */
+    }
+
+    /* Giảm kích thước chữ trên ảnh bìa */
+    .cover-title {
+        font-size: 60px; /* Kích thước chữ còn 60px */
+    }
+
+    /* Giảm kích thước tiêu đề game */
+    .game-info h1 {
+        font-size: 45px; /* Kích thước chữ còn 45px */
+    }
+
+    /* Cho phép các ô thông số xuống dòng khi không đủ chỗ */
+    .stats {
+        flex-wrap: wrap; /* Tự động xuống hàng */
+    }
+
+}

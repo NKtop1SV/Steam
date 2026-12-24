@@ -1,0 +1,310 @@
+
+/* Áp dụng cho tất cả phần tử HTML */
+*{
+    margin:0; /* Xóa khoảng cách bên ngoài mặc định */
+    padding:0; /* Xóa khoảng cách bên trong mặc định */
+    box-sizing:border-box; /* Tính padding và border vào kích thước phần tử */
+    font-family:Arial; /* Thiết lập phông chữ Arial */
+}
+
+
+/* Thiết kế phần thân trang web */
+body{
+    background:#f2f2f2; /* Đặt màu nền xám nhạt */
+    color:#222; /* Đặt màu chữ xám đậm */
+}
+
+
+/* ================= HEADER ================= */
+/* Thiết kế phần đầu trang web */
+
+header{
+    height:70px; /* Đặt chiều cao header là 70px */
+    background:white; /* Đặt nền màu trắng */
+    display:flex; /* Sử dụng Flexbox để sắp xếp các phần tử */
+    align-items:center; /* Căn giữa các phần tử theo chiều dọc */
+    padding:0 30px; /* Tạo khoảng cách trái và phải 30px */
+    box-shadow:0 2px 10px #ccc; /* Tạo bóng đổ phía dưới header */
+    position:fixed; /* Cố định header khi cuộn trang */
+    width:100%; /* Chiếm toàn bộ chiều rộng màn hình */
+    top:0; /* Đặt header sát mép trên màn hình */
+}
+
+
+.logo{
+    font-size:35px; /* Đặt kích thước chữ logo là 35px */
+    font-weight:bold; /* In đậm logo */
+    letter-spacing:2px; /* Tạo khoảng cách giữa các chữ cái */
+}
+
+
+.search{
+    margin-left:80px; /* Tạo khoảng cách bên trái 80px */
+}
+
+
+/* Thiết kế ô tìm kiếm */
+.search input{
+    width:400px; /* Đặt chiều rộng ô tìm kiếm là 400px */
+    padding:12px 20px; /* Tạo khoảng cách bên trong ô nhập */
+    border-radius:10px; /* Bo tròn các góc ô tìm kiếm */
+    border:1px solid #ccc; /* Tạo viền màu xám */
+    font-size:16px; /* Đặt kích thước chữ 16px */
+}
+
+
+/* Thiết kế khu vực thông tin người dùng */
+.user{
+    margin-left:auto; /* Đẩy thông tin người dùng sang bên phải */
+    font-weight:bold; /* In đậm tên người dùng */
+}
+
+
+/* ================= SIDEBAR ================= */
+/* Thiết kế thanh menu bên trái */
+
+.sidebar{
+    position:fixed; /* Cố định thanh menu khi cuộn trang */
+    top:70px; /* Đặt thanh menu bên dưới header */
+    left:0; /* Đặt sát mép trái màn hình */
+    width:220px; /* Đặt chiều rộng thanh menu là 220px */
+    height:100%; /* Chiều cao bằng 100% phần tử chứa */
+    background:white; /* Đặt nền màu trắng */
+    padding:30px 20px; /* Tạo khoảng cách bên trong */
+}
+
+
+/* Thiết kế các mục trong thanh menu */
+.sidebar a{
+    display:block; /* Mỗi mục menu chiếm một dòng riêng */
+    padding:18px; /* Tạo khoảng cách xung quanh nội dung */
+    font-size:18px; /* Đặt kích thước chữ 18px */
+    cursor:pointer; /* Hiển thị con trỏ hình bàn tay */
+    border-radius:10px; /* Bo tròn các góc mục menu */
+}
+
+
+/* Hiệu ứng khi di chuột vào mục menu */
+.sidebar a:hover{
+    background:#ddd; /* Đổi nền thành màu xám nhạt */
+}
+
+
+/* ================= CONTENT ================= */
+/* Thiết kế khu vực nội dung chính */
+
+main{
+    margin-left:250px; /* Đẩy nội dung sang phải để tránh sidebar */
+    padding-top:100px; /* Tạo khoảng cách phía trên */
+}
+
+
+/* Thiết kế tiêu đề trong main */
+main h1{
+    font-size:35px; /* Đặt kích thước tiêu đề là 35px */
+}
+
+
+/* ================= GAME CARD ================= */
+/* Thiết kế danh sách game */
+
+.games{
+    display:grid; /* Sử dụng CSS Grid để bố trí các game */
+    grid-template-columns:repeat(4,1fr); /* Chia thành 4 cột có chiều rộng bằng nhau */
+    gap:25px; /* Tạo khoảng cách 25px giữa các game */
+    margin-top:30px; /* Tạo khoảng cách phía trên 30px */
+    margin-left:230px; /* Đẩy danh sách game sang phải 230px */
+    position:relative; /* Tạo vị trí tham chiếu cho phần tử con */
+}
+
+
+/* Thiết kế từng thẻ game */
+.game{
+    background:white; /* Đặt nền thẻ game màu trắng */
+    border-radius:15px; /* Bo tròn các góc thẻ */
+    padding:15px; /* Tạo khoảng cách bên trong thẻ */
+    box-shadow:0 3px 10px #ccc; /* Tạo bóng đổ cho thẻ game */
+}
+
+
+/* Thiết kế ảnh game */
+.game img{
+    width:100%; /* Ảnh chiếm toàn bộ chiều rộng thẻ */
+    height:160px; /* Đặt chiều cao ảnh là 160px */
+    object-fit:cover; /* Cắt ảnh để vừa khung mà không bị méo */
+    border-radius:12px; /* Bo tròn các góc ảnh */
+}
+
+
+/* Thiết kế tên game */
+.game h3{
+    margin-top:15px; /* Tạo khoảng cách phía trên tên game */
+    font-size:20px; /* Đặt kích thước chữ là 20px */
+}
+
+
+/* Thiết kế thông tin đánh giá game */
+.game p{
+    color:#666; /* Đặt màu chữ xám */
+    margin:10px 0; /* Tạo khoảng cách trên và dưới 10px */
+}
+
+
+/* Thiết kế nút View detail */
+.game button{
+    width:100%; /* Nút chiếm toàn bộ chiều rộng thẻ */
+    padding:12px; /* Tạo khoảng cách bên trong nút */
+    border:none; /* Xóa đường viền */
+    border-radius:10px; /* Bo tròn các góc nút */
+    background:#00a2ff; /* Đặt nền màu xanh dương */
+    color:white; /* Đặt màu chữ trắng */
+    font-size:16px; /* Đặt kích thước chữ 16px */
+    cursor:pointer; /* Hiển thị con trỏ hình bàn tay */
+
+    /* Các thuộc tính dưới đây đang được tắt bằng comment */
+    /* position: absolute; /* Định vị nút theo phần tử cha */
+    /* bottom: 12px; /* Cách cạnh dưới 12px */
+    /* left: 0; /* Căn sát bên trái */
+    /* right: 0; /* Căn sát bên phải */
+}
+
+
+/* Hiệu ứng khi di chuột vào nút game */
+.game button:hover{
+    background:#0080cc; /* Đổi nền sang màu xanh đậm */
+}
+
+
+/* ================= FRIENDS ================= */
+/* Thiết kế khu vực danh sách bạn bè */
+
+
+/* Khung chứa danh sách bạn bè */
+.friends-section {
+    margin-top: 30px; /* Tạo khoảng cách phía trên 30px */
+}
+
+
+/* Bố trí danh sách bạn bè */
+.friends-list {
+    display: grid; /* Sử dụng CSS Grid */
+    grid-template-columns:
+        repeat(4, 1fr); /* Chia danh sách thành 4 cột bằng nhau */
+    gap: 15px; /* Tạo khoảng cách giữa các thẻ bạn bè */
+}
+
+
+/* Thiết kế từng thẻ bạn bè */
+.friend {
+    background: white; /* Đặt nền màu trắng */
+    border: 1px solid #ddd; /* Tạo viền xám nhạt */
+    border-radius: 12px; /* Bo tròn các góc */
+    padding: 15px; /* Tạo khoảng cách bên trong */
+    display: flex; /* Sử dụng Flexbox để sắp xếp nội dung */
+    align-items: center; /* Căn giữa các phần tử theo chiều dọc */
+    transition: 0.2s; /* Tạo hiệu ứng chuyển đổi trong 0,2 giây */
+}
+
+
+/* Hiệu ứng khi rê chuột vào thẻ bạn bè */
+.friend:hover {
+    transform: translateY(-3px); /* Di chuyển thẻ lên trên 3px */
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.12); /* Tạo bóng đổ cho thẻ */
+}
+
+
+/* Thiết kế ảnh đại diện bạn bè */
+.friend-avatar {
+    width: 50px; /* Đặt chiều rộng avatar là 50px */
+    height: 50px; /* Đặt chiều cao avatar là 50px */
+    border-radius: 10px; /* Bo tròn các góc avatar */
+    background: #e8e8e8; /* Đặt nền xám nhạt */
+    display: flex; /* Sử dụng Flexbox */
+    align-items: center; /* Căn giữa theo chiều dọc */
+    justify-content: center; /* Căn giữa theo chiều ngang */
+    font-size: 28px; /* Đặt kích thước biểu tượng là 28px */
+    margin-right: 12px; /* Tạo khoảng cách bên phải 12px */
+}
+
+
+/* Khu vực chứa thông tin bạn bè */
+.friend-info {
+    flex: 1; /* Cho phép khu vực thông tin chiếm phần không gian còn lại */
+}
+
+
+/* Thiết kế tên bạn bè */
+.friend-info h3 {
+    font-size: 15px; /* Đặt kích thước chữ là 15px */
+    margin-bottom: 5px; /* Tạo khoảng cách phía dưới 5px */
+}
+
+
+/* Thiết kế trạng thái đang online */
+.online {
+    color: #00a83b; /* Đặt màu xanh lá */
+    font-size: 12px; /* Đặt kích thước chữ 12px */
+}
+
+
+/* Thiết kế trạng thái offline */
+.offline {
+    color: #888; /* Đặt màu xám */
+    font-size: 12px; /* Đặt kích thước chữ 12px */
+}
+
+
+/* Thiết kế nút chat */
+.chat-btn {
+    width: 35px; /* Đặt chiều rộng nút là 35px */
+    height: 35px; /* Đặt chiều cao nút là 35px */
+    border: none; /* Xóa đường viền */
+    border-radius: 8px; /* Bo tròn các góc */
+    background: #eee; /* Đặt nền xám nhạt */
+    cursor: pointer; /* Hiển thị con trỏ hình bàn tay */
+}
+
+
+/* Hiệu ứng khi di chuột vào nút chat */
+.chat-btn:hover {
+    background: #ddd; /* Đổi nền thành màu xám */
+}
+
+
+/* ================= DETAIL BUTTON ================= */
+/* Thiết kế riêng cho nút xem chi tiết */
+
+.detail-btn {
+    width: auto; /* Chiều rộng tự động theo nội dung */
+    padding: 6px 12px; /* Tạo khoảng cách bên trong nút */
+    margin-top: 8px; /* Tạo khoảng cách phía trên 8px */
+    border: none; /* Xóa đường viền */
+    border-radius: 6px; /* Bo tròn các góc nút */
+    background: #00a8ff; /* Đặt nền màu xanh dương */
+    color: white; /* Đặt màu chữ trắng */
+    font-size: 12px; /* Đặt kích thước chữ 12px */
+    font-weight: bold; /* In đậm chữ */
+    cursor: pointer; /* Hiển thị con trỏ hình bàn tay */
+}
+
+
+/* Hiệu ứng khi di chuột vào nút xem chi tiết */
+.detail-btn:hover {
+    background: #008ed8; /* Đổi nền sang màu xanh đậm */
+}
+/* Sắp xếp nội dung trong mỗi thẻ game theo chiều dọc */
+.game {
+    display: flex;
+    flex-direction: column; 
+}
+
+/* Cho phần đánh giá chiếm khoảng trống còn lại */
+.game p {
+    flex-grow: 1;
+}
+
+/* Căn tất cả nút View detail xuống cùng một hàng */
+.game button {
+    margin-top: auto;
+}

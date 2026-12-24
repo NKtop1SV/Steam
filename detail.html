@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<!-- Khai báo tài liệu sử dụng chuẩn HTML5 -->
+<html lang="vi">
+
+<head>
+    <!-- Thiết lập bảng mã UTF-8 để hiển thị tiếng Việt -->
+    <meta charset="UTF-8">
+
+    <!-- Giúp giao diện tương thích với kích thước màn hình điện thoại và máy tính -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <!-- Tiêu đề hiển thị trên tab trình duyệt -->
+    <title>Blox Fruits - Detail</title>
+
+    <!-- Liên kết file CSS dùng để thiết kế giao diện trang chi tiết game -->
+    <link rel="stylesheet"
+          href="game-detail.css">
+</head>
+
+<body>
+
+    <!-- THANH TRÊN: Chứa logo và nút quay về trang chủ -->
+    <header class="topbar">
+
+        <!-- Logo của website -->
+        <div class="logo">
+            ROBLOX
+        </div>
+
+        <!-- Nút quay về trang Home -->
+        <!-- Khi nhấn nút sẽ gọi hàm goHome() trong file JavaScript -->
+        <button class="home-btn"
+                onclick="goHome()">
+            ← Home
+        </button>
+
+    </header>
+
+
+    <!-- NỘI DUNG CHÍNH CỦA TRANG -->
+    <main>
+
+        <!-- Khu vực hiển thị thông tin chính của game -->
+        <!-- id="game-details" giúp JavaScript tìm và thay đổi nội dung phần tử -->
+        <section class="hero" id = "game-details">
+
+            <!-- Khu vực hiển thị ảnh bìa game -->
+            <div class="cover">
+
+                <div class="cover-title">
+                   <!-- Hiển thị ảnh Blox Fruits từ thư mục image -->
+                   <img src="./image/Blox_fruit.jpg">
+                </div>
+
+                <!-- Khu vực dành cho biểu tượng game -->
+                <div class="cover-icon">
+                   
+                </div>
+
+            </div>
+
+
+            <!-- Khu vực hiển thị thông tin game -->
+            <div class="game-info">
+
+                <!-- Hiển thị thể loại của game -->
+                <div class="tag">
+                    ADVENTURE • FIGHTING
+                </div>
+
+                <!-- Tiêu đề tên game -->
+                <h1>
+                    Blox Fruits
+                </h1>
+
+                <!-- Đoạn mô tả ngắn về nội dung game -->
+                <p class="description">
+                    ⚔️ PvP Balance out now!
+                    Welcome to Blox Fruits! Become a
+                    master swordsman or a powerful blox
+                    fruit user as you train to become the
+                    strongest player to ever live.
+                </p>
+
+
+                <!-- Khu vực hiển thị các thông số của game -->
+                <div class="stats">
+
+                    <!-- Thông số đánh giá game -->
+                    <div class="stat">
+                        <strong>⭐ 93%</strong>
+                        <span>Rating</span>
+                    </div>
+
+                    <!-- Thông số số lượng người chơi -->
+                    <div class="stat">
+                        <strong> 700K</strong>
+                        <span>Players</span>
+                    </div>
+
+                    <!-- Thông số cấp độ tối đa -->
+                    <div class="stat">
+                        <strong> 2800</strong>
+                        <span>Level Cap</span>
+                    </div>
+
+                </div>
+
+
+                <!-- Nút Play để bắt đầu chơi game -->
+                <button class="play-btn"
+                        onclick="playGame()">
+
+                    <!-- Biểu tượng phát và chữ Play -->
+                    <!-- Khi nhấn sẽ gọi hàm playGame() trong file JavaScript -->
+                    ▶ Play
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- MÔ TẢ: Giới thiệu nội dung và cách chơi của game -->
+        <section class="content-card">
+
+            <!-- Tiêu đề phần giới thiệu -->
+            <h2>
+                ⚔️ About Blox Fruits
+            </h2>
+
+            <!-- Đoạn văn giới thiệu game -->
+            <p>
+                Welcome to Blox Fruits! Become a master
+                swordsman or a powerful blox fruit user
+                as you train to become the strongest player
+                to ever live.
+            </p>
+
+            <!-- Tạo một khoảng cách xuống dòng -->
+            <br>
+
+            <!-- Đoạn văn mô tả thêm về hoạt động trong game -->
+            <p>
+                You can choose to fight against tough
+                enemies or have powerful boss battles
+                while sailing across the ocean to find
+                hidden secrets.
+            </p>
+
+        </section>
+
+
+        <!-- LEVEL: Hiển thị cấp độ tối đa hiện tại trong game -->
+        <section class="content-card">
+
+            <!-- Tiêu đề phần cấp độ -->
+            <h2>
+                Current Level Cap
+            </h2>
+
+            <!-- Hiển thị cấp độ tối đa với class level để CSS trang trí -->
+            <p class="level">
+                2800
+            </p>
+
+        </section>
+
+
+        <!-- FRUITS: Hiển thị danh sách các trái ác quỷ trong game -->
+        <section class="content-card">
+
+            <!-- Tiêu đề phần danh sách trái ác quỷ -->
+            <h2>
+                 Current Fruits In The Game
+            </h2>
+
+            <!-- Danh sách tên các loại trái ác quỷ -->
+            <!-- Class fruits được dùng để CSS định dạng nội dung -->
+            <p class="fruits">
+
+                Rocket, Spin, Blade, Spring, Bomb,
+                Smoke, Spike, Flame, Ice, Sand, Dark,
+                Eagle, Diamond, Light, Rubber, Ghost,
+                Magma, Quake, Buddha, Love, Creation,
+                Spider, Sound, Phoenix, Portal,
+                Lightning, Pain, Blizzard, Gravity,
+                Mammoth, T-Rex, Dough, Shadow, Venom,
+                Gas, Spirit, Tiger, Yeti, Magnet, Kitsune,
+                Control, and Dragon 
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+<!-- Liên kết file JavaScript chứa các chức năng của trang chi tiết -->
+<script src="./detail.js"></script>
+
+</body>
+
+</html>

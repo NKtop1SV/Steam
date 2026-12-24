@@ -1,0 +1,141 @@
+
+/* Bộ chọn * áp dụng cho tất cả phần tử HTML */
+* {
+    margin: 0; /* Xóa khoảng cách bên ngoài mặc định */
+    padding: 0; /* Xóa khoảng cách bên trong mặc định */
+    box-sizing: border-box; /* Tính cả padding và border vào kích thước phần tử */
+    font-family: "Poppins", Arial, sans-serif; /* Thiết lập phông chữ cho toàn trang */
+}
+
+/* Thiết kế phần thân trang web */
+body {
+    height: 100vh; /* Chiều cao bằng 100% chiều cao màn hình */
+
+    /* Thiết lập hình nền và lớp phủ màu đen */
+    background-image: 
+        linear-gradient(
+            rgba(0,0,0,0.45), /* Màu đen trong suốt ở phía trên */
+            rgba(0,0,0,0.45)  /* Màu đen trong suốt ở phía dưới */
+        ),
+        url("https://tse2.mm.bing.net/th/id/OIP.OAk7-h4sg2LgkmrP5g_wCwHaEK?r=0&pid=Api&h=220&P=0"); /* Đường dẫn hình nền */
+
+    background-size: cover; /* Phóng to ảnh phủ kín màn hình */
+    background-position: center; /* Căn ảnh nền vào chính giữa */
+    background-repeat: no-repeat; /* Không lặp lại ảnh nền */
+
+    display: flex; /* Sử dụng Flexbox để bố trí phần tử */
+    justify-content: center; /* Căn giữa theo chiều ngang */
+    align-items: center; /* Căn giữa theo chiều dọc */
+}
+
+
+/* Khung chứa form đăng nhập và đăng ký */
+.login-container {
+    width: 100%; /* Chiều rộng chiếm toàn bộ màn hình */
+    display: flex; /* Sử dụng Flexbox */
+    justify-content: center; /* Căn form vào giữa theo chiều ngang */
+}
+
+/* Thiết kế hộp đăng nhập và đăng ký */
+.login-box {
+    width: 380px; /* Đặt chiều rộng hộp là 380px */
+    padding: 45px; /* Tạo khoảng cách bên trong hộp */
+    background: rgba(255,255,255,0.15); /* Tạo nền trắng trong suốt */
+    backdrop-filter: blur(15px); /* Làm mờ hình nền phía sau hộp */
+    border-radius: 25px; /* Bo tròn bốn góc hộp */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3); /* Tạo bóng đổ cho hộp */
+    border: 2px solid rgba(255,255,255,0.3); /* Tạo viền trắng trong suốt */
+}
+
+/* Thiết kế tiêu đề Login và Register */
+.login-box h2 {
+    text-align: center; /* Căn chữ ra giữa */
+    color: white; /* Đặt màu chữ trắng */
+    font-size: 35px; /* Đặt kích thước chữ 35px */
+    margin-bottom: 30px; /* Tạo khoảng cách phía dưới tiêu đề */
+    text-shadow: 0 5px 10px rgba(0,0,0,0.2); /* Tạo bóng cho chữ */
+}
+
+/* Thiết kế nhóm chứa nhãn và ô nhập */
+.input-group {
+    margin-bottom: 25px; /* Tạo khoảng cách giữa các nhóm nhập */
+}
+
+/* Thiết kế nhãn của ô nhập */
+.input-group label {
+    color: white; /* Đặt màu chữ trắng */
+    font-weight: bold; /* In đậm chữ */
+    display: block; /* Hiển thị nhãn thành một khối riêng */
+    margin-bottom: 8px; /* Tạo khoảng cách giữa nhãn và ô nhập */
+}
+
+/* Thiết kế các ô nhập thông tin */
+.input-group input {
+    width: 100%; /* Chiều rộng ô nhập bằng 100% khung chứa */
+    padding: 14px; /* Tạo khoảng cách bên trong ô nhập */
+    border-radius: 30px; /* Bo tròn ô nhập */
+    border: none; /* Xóa đường viền mặc định */
+    outline: none; /* Xóa viền khi nhấn vào ô nhập */
+    background: rgba(255,255,255,0.9); /* Tạo nền trắng gần như không trong suốt */
+    font-size: 16px; /* Đặt kích thước chữ 16px */
+    transition: 0.3s; /* Tạo hiệu ứng chuyển đổi trong 0,3 giây */
+}
+
+/* Hiệu ứng khi người dùng nhấn vào ô nhập */
+.input-group input:focus {
+    transform: scale(1.05); /* Phóng to ô nhập lên 105% */
+    box-shadow: 0 0 15px #fff; /* Tạo ánh sáng trắng xung quanh ô nhập */
+}
+
+/* Thiết kế nút đăng nhập và đăng ký */
+button {
+    width: 100%; /* Nút chiếm toàn bộ chiều rộng hộp */
+    padding: 14px; /* Tạo khoảng cách bên trong nút */
+    border-radius: 30px; /* Bo tròn các góc nút */
+    border: none; /* Xóa đường viền nút */
+    background: linear-gradient(90deg,#00f2fe,#4facfe); /* Tạo nền chuyển màu xanh */
+    color: white; /* Đặt màu chữ trắng */
+    font-size: 18px; /* Đặt kích thước chữ 18px */
+    font-weight: bold; /* In đậm chữ */
+    cursor: pointer; /* Đổi con trỏ thành hình bàn tay khi di chuột */
+    transition: 0.4s; /* Tạo hiệu ứng chuyển đổi trong 0,4 giây */
+}
+
+/* Hiệu ứng khi di chuột vào nút */
+button:hover {
+    background: linear-gradient(90deg,#43e97b,#38f9d7); /* Đổi nền sang màu xanh lá và xanh ngọc */
+    transform: translateY(-3px); /* Di chuyển nút lên trên 3px */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3); /* Tạo bóng đổ cho nút */
+}
+
+/* Thiết kế phần thông tin chuyển sang trang đăng ký hoặc đăng nhập */
+.register {
+    text-align: center; /* Căn chữ vào giữa */
+    margin-top: 25px; /* Tạo khoảng cách phía trên */
+    color: white; /* Đặt màu chữ trắng */
+}
+
+/* Thiết kế liên kết Đăng ký và Đăng nhập */
+.register a {
+    color: #ffe600; /* Đặt màu chữ vàng */
+    font-weight: bold; /* In đậm chữ */
+    text-decoration: none; /* Xóa dấu gạch chân của liên kết */
+}
+
+/* Hiệu ứng khi di chuột vào liên kết */
+.register a:hover {
+    color: white; /* Đổi màu chữ thành trắng */
+}
+
+
+/* Tạo hiệu ứng vòng sáng phía sau hộp đăng nhập */
+.login-box::before {
+    content: ""; /* Tạo phần tử giả trước nội dung hộp */
+    position: absolute; /* Định vị phần tử độc lập */
+    width: 120px; /* Chiều rộng vòng sáng */
+    height: 120px; /* Chiều cao vòng sáng */
+    background: #00f2fe; /* Đặt màu xanh sáng */
+    border-radius: 50%; /* Biến hình vuông thành hình tròn */
+    filter: blur(50px); /* Làm mờ để tạo hiệu ứng phát sáng */
+    opacity: 0.7; /* Đặt độ trong suốt 70% */
+}

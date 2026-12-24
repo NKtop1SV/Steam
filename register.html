@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="vi"> <!-- Khai báo ngôn ngữ trang web là tiếng Việt -->
+
+<head>
+    <meta charset="UTF-8"> <!-- Hỗ trợ hiển thị tiếng Việt -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Tối ưu giao diện trên điện thoại -->
+    <title>Register Roblox</title> <!-- Đặt tiêu đề trang đăng ký -->
+    <link rel="stylesheet" href="style.css"> <!-- Kết nối file CSS để thiết kế giao diện -->
+</head>
+
+<body>
+
+<!-- Khung chứa giao diện đăng ký -->
+<div class="login-container">
+
+    <!-- Tạo form đăng ký, gọi hàm register khi người dùng gửi form -->
+    <form class="login-box" onsubmit="register(event)">
+
+        <h2>Register</h2> <!-- Tiêu đề trang đăng ký -->
+
+        <div class="input-group"> <!-- Nhóm nhập tên tài khoản -->
+            <label>Tên tài khoản</label> <!-- Hiển thị nhãn tên tài khoản -->
+            <input id="newUser" type="text" placeholder="Username"> <!-- Ô nhập username -->
+        </div>
+
+        <div class="input-group"> <!-- Nhóm nhập mật khẩu -->
+            <label>Mật khẩu</label> <!-- Hiển thị nhãn mật khẩu -->
+            <input id="newPass" type="password" placeholder="Password"> <!-- Ô nhập mật khẩu, nội dung được ẩn -->
+        </div>
+
+        <div class="input-group"> <!-- Nhóm xác nhận mật khẩu -->
+            <label>Nhập lại mật khẩu</label> <!-- Hiển thị nhãn xác nhận mật khẩu -->
+            <input id="confirmPass" type="password" placeholder="Confirm password"> <!-- Ô nhập lại mật khẩu -->
+        </div>
+
+        <button type="submit">
+            Đăng ký <!-- Nút gửi thông tin đăng ký -->
+        </button>
+
+        <p id="message"></p> <!-- Khu vực hiển thị thông báo đăng ký -->
+
+        <p class="register"> <!-- Khu vực dành cho người đã có tài khoản -->
+            Đã có tài khoản?
+            <a href="index.html">Đăng nhập</a> <!-- Chuyển đến trang đăng nhập -->
+        </p>
+
+    </form>
+</div>
+
+<script>
+
+// Khai báo hàm xử lý chức năng đăng ký
+function register(event){
+
+    // Ngăn trình duyệt tải lại trang khi gửi form
+    event.preventDefault();
+
+    // Lấy tên tài khoản người dùng nhập
+    let user =
+    document.getElementById("newUser").value;
+
+    // Lấy mật khẩu người dùng nhập
+    let pass =
+    document.getElementById("newPass").value;
+
+    // Lấy mật khẩu xác nhận người dùng nhập
+    let confirm =
+    document.getElementById("confirmPass").value;
+
+    // Kiểm tra nếu tên tài khoản hoặc mật khẩu bị bỏ trống
+    if(user=="" || pass==""){
+
+        // Hiển thị thông báo yêu cầu nhập đầy đủ
+        message.innerHTML=" Vui lòng nhập đầy đủ!";
+
+        // Đổi màu thông báo thành màu đỏ
+        message.style.color="red";
+
+    }
+
+    // Kiểm tra mật khẩu và mật khẩu xác nhận có giống nhau không
+    else if(pass != confirm){
+
+        // Hiển thị thông báo mật khẩu không trùng khớp
+        message.innerHTML=" Mật khẩu không giống nhau!";
+
+        // Đổi màu thông báo thành màu đỏ
+        message.style.color="red";
+
+    }
+
+    // Nếu tất cả điều kiện đều hợp lệ
+    else{
+
+        // Lưu tên tài khoản vào localStorage của trình duyệt
+        localStorage.setItem("username",user);
+
+        // Lưu mật khẩu vào localStorage của trình duyệt
+        localStorage.setItem("password",pass);
+
+        // Hiển thị thông báo đăng ký thành công
+        message.innerHTML=" Đăng ký thành công!";
+
+        // Đổi màu thông báo thành màu xanh
+        message.style.color="#00ff88";
+
+        // Thiết lập thời gian chờ 1500 mili giây (1,5 giây)
+        setTimeout(()=>{
+
+            // Tự động chuyển người dùng sang trang đăng nhập
+            window.location.href="login.html";
+
+        },1500);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
